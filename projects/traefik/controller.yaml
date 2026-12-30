@@ -1,5 +1,7 @@
 # Apenas o namespace do laboratório. Não muda a classe padrão do cluster.
 service:
+  annotations:
+    description: "Entrada local por port-forward na porta 80"
   spec:
     type: ClusterIP
 ingressClass:
@@ -28,3 +30,19 @@ ports:
   web:
     port: 8000
     exposedPort: 80
+serviceAccountAnnotations:
+  description: "Identidade do Traefik para observar rotas e serviços"
+deployment:
+  annotations:
+    description: "Controlador das rotas do laboratório"
+  lifecycle:
+    preStop:
+      sleep:
+        seconds: 3
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
