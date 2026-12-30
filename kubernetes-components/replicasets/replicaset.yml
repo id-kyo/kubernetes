@@ -12,12 +12,15 @@ spec:
       labels:
         app: myapp
         type: front-end
+        controller: rs
     spec:
       containers:
         - name: nginx-container
-          image: nginx
+          image: nginx:stable-alpine
 
   replicas: 3
-  selector: 
+  selector:
     matchLabels:
+      app: myapp
+      controller: rs
       type: front-end

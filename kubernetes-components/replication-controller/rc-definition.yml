@@ -5,17 +5,18 @@ metadata:
   labels:
     name: myapp-pod
     type: front-end
-spec: 
+spec:
   template:
 
     metadata:
       name: myapp-pod
       labels:
         app: myapp
+        controller: rc
         type: front-end
     spec:
       containers:
       - name: nginx-container
-        image: nginx
-  
+        image: nginx:stable-alpine
+
   replicas: 3

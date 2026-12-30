@@ -5,16 +5,16 @@ metadata:
 spec:
   containers:
   - name: nginx-alpine-probe
-    image: nginx:stable-alpine-perl
+    image: nginx:stable-alpine
     livenessProbe:
       httpGet:
-        path: /healthz
-        port: 8080
+        path: /
+        port: 80
       initialDelaySeconds: 30
       periodSeconds: 10
     readinessProbe:
       httpGet:
-        path: /ready
-        port: 8080
+        path: /
+        port: 80
       initialDelaySeconds: 5
       periodSeconds: 10
