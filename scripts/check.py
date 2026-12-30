@@ -66,6 +66,13 @@ def check_routes(mode):
 def main():
     assert check_routes("base") == check_routes("canary")
     components = ROOT / "kubernetes-components"
+    probes = load(components / "pods/probe-health-check/probe-definition.yml")
+    container = probes["spec"]["containers"][0]
+    assert container["readinessProbe"]["httpGet"] == {"path": "/health", "port": "http"}
+    assert container["livenessProbe"]["httpGet"] == {"path": "/", "port": "http"}
+    port = next(p for p in container["ports"] if p["name"] == "http")
+    env = {v["name"]: v["value"] for v in container["env"]}
+    assert int(env["WHOAMI_PORT_NUMBER"]) == port["containerPort"] == 8080
     web = load(components / "pods/pod-definition.yml")
     for path in (components / "services").glob("*.yml"):
         selector = load(path)["spec"]["selector"]

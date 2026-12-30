@@ -21,7 +21,7 @@ Os pesos representam proporções, sem garantia de uma sequência exata. O cabe�
 
 ## 1. Comparar sem cluster
 
-Execute os comandos desta página **na raiz** do repositório.
+Execute os comandos desta página **na raiz** do repositório. A validação local usa kubectl, Helm, Python 3 e PyYAML.
 
 ```sh
 kubectl kustomize projects/traefik/base
@@ -33,7 +33,7 @@ O Kustomize reutiliza [um único workload](workload/) para criar os canais [stab
 
 ## 2. Preparar um cluster descartável
 
-Referência para reprodução: Kubernetes 1.35, Helm 4, chart Traefik 43.4.0 e Gateway API 1.7.0. Use um cluster local **novo**, sem outro controlador Traefik. A instalação de CRDs, políticas de admissão e classes tem escopo de cluster. Se já usa um ambiente compartilhado, fique na validação local ou crie um cluster separado.
+Os exemplos foram validados localmente com os esquemas do Kubernetes 1.35 e da Gateway API 1.7.0 e renderizados com Helm 4 e o chart Traefik 43.4.0. Use um cluster local **novo**, sem outro controlador Traefik. A instalação de CRDs, políticas de admissão e classes tem escopo de cluster. Se já usa um ambiente compartilhado, fique na validação local ou crie um cluster separado.
 
 ```sh
 kubectl config current-context
@@ -57,7 +57,7 @@ O [controlador](controller.yaml) observa o namespace do exercício e não assume
 
 ## 3. Testar e reverter
 
-Mantenha o encaminhamento aberto. Em outro terminal, execute:
+Mantenha o encaminhamento aberto e use outro terminal para testar a rota.
 
 ```sh
 curl -fsS -H 'Host: entrega.test' http://127.0.0.1:8080/
@@ -66,7 +66,7 @@ kubectl -n lab-traefik describe httproute entrega
 curl -fsS -H 'Host: entrega.test' -H 'X-Preview: true' http://127.0.0.1:8080/
 ```
 
-A primeira resposta deve incluir `Hostname: stable-echo-…`. Após a reconciliação da rota, o segundo pedido deve mostrar `preview-echo-…`. Para observar a distribuição de tráfego comum, rode:
+A primeira resposta deve incluir `Hostname: stable-echo-…`. Após a reconciliação da rota, o segundo pedido deve mostrar `preview-echo-…`. A amostra de 100 requisições a seguir mostra a distribuição do tráfego comum.
 
 ```sh
 for i in $(seq 1 100); do
@@ -76,7 +76,7 @@ done | awk '/^Hostname:/ {split($2, parts, "-"); print parts[1]}' | sort | uniq 
 
 Para reverter, rode `kubectl -n lab-traefik apply -k projects/traefik/base` e repita a chamada com cabeçalho. A candidata continua disponível internamente, mas deixa de receber tráfego pela rota.
 
-**Diagnóstico.** Se receber 404, confira Host e as condições `Accepted` e `ResolvedRefs` do HTTPRoute. Em caso de 503, verifique os Pods prontos e `kubectl -n lab-traefik get endpointslices`.
+Se receber HTTP 404, confira o cabeçalho `Host` e as condições `Accepted` e `ResolvedRefs` do HTTPRoute. Em caso de 503, verifique os Pods prontos e `kubectl -n lab-traefik get endpointslices`.
 
 ## 4. Alternativa com Ingress e Helm
 
