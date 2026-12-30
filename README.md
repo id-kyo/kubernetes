@@ -16,7 +16,7 @@ kubectl -n lab-web get endpointslices -l kubernetes.io/service-name=myapp
 kubectl -n lab-web port-forward service/myapp 8080:80
 ```
 
-Acesse `http://127.0.0.1:8080` em outro terminal. A página padrão do Nginx deve aparecer. Se o Service não encontrar o Pod, compare `spec.selector` com os rótulos de `kubectl -n lab-web get pods --show-labels`.
+Acesse `http://127.0.0.1:8080` em outro terminal. A resposta do Whoami deve incluir `Hostname: myapp-pod`. Se o Service não encontrar o Pod, compare `spec.selector` com os rótulos de `kubectl -n lab-web get pods --show-labels`.
 
 Encerre o encaminhamento com Ctrl+C. Mantenha o namespace para o verificador HTTP ou remova o laboratório com `kubectl delete namespace lab-web`.
 
@@ -26,7 +26,7 @@ Encerre o encaminhamento com Ctrl+C. Mantenha o namespace para o verificador HTT
 | --- | --- |
 | Comparar Pod, ReplicaSet, ReplicationController e Deployment | [Comandos e exemplos](COMANDOS.md) |
 | Entender ClusterIP, NodePort e LoadBalancer | [Serviços](kubernetes-components/services/) |
-| Distinguir disponibilidade e reinício | [Probes HTTP do Nginx](kubernetes-components/pods/probe-health-check/) |
+| Distinguir disponibilidade e reinício | [Probes HTTP do Whoami](kubernetes-components/pods/probe-health-check/) |
 | Consultar o Service a partir de outro Pod | [Verificador com curl e kind](projects/external-probe/) |
 | Comparar CPU com CPU + memória | [Escalonamento horizontal](projects/hpa/) |
 | Renderizar uma aplicação configurável | [Chart Helm](projects/helm/hpa-deployment/) |

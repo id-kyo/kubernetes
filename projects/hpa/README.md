@@ -1,6 +1,6 @@
 # Escalonamento horizontal
 
-O Deployment `web` usa Nginx e define solicitações de CPU e memória. O HPA calcula a utilização em relação a essas solicitações. Use um cluster de laboratório com a API de métricas disponível.
+O Deployment `web` usa o servidor de diagnóstico Traefik Whoami e define solicitações de CPU e memória. O HPA calcula a utilização em relação a essas solicitações. Use um cluster de laboratório com a API de métricas disponível.
 
 ```sh
 kubectl create namespace lab-hpa

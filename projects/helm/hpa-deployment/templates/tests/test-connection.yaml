@@ -9,7 +9,7 @@ metadata:
 spec:
   containers:
     - name: wget
-      image: busybox
+      image: busybox:1.37
       command: ['wget']
-      args: ['{{ include "hpa-deployment.fullname" . }}:{{ .Values.service.port }}']
+      args: ['-qO-', 'http://{{ include "hpa-deployment.fullname" . }}:{{ .Values.service.port }}']
   restartPolicy: Never

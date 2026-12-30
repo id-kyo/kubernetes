@@ -1,6 +1,6 @@
-# Probes HTTP no Nginx
+# Probes HTTP no Whoami
 
-As duas verificações consultam `/` na porta 80, servida pela imagem padrão. Elas têm consequências diferentes.
+As duas verificações consultam `/` na porta nomeada `http` (8080). Elas têm consequências diferentes.
 
 - **Readiness** sinaliza quando o Pod está pronto para receber tráfego de um Service.
 - **Liveness** permite ao kubelet reiniciar um contêiner que falha repetidamente.

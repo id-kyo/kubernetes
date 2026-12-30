@@ -6,8 +6,8 @@ Confira `kubectl config current-context` antes de alterar recursos. Use um names
 
 ```sh
 kubectl create namespace lab-controladores
-kubectl -n lab-controladores run nginx --image=nginx:stable-alpine
-kubectl -n lab-controladores create deployment web --image=nginx:stable-alpine
+kubectl -n lab-controladores run resposta --image=traefik/whoami:v1.12.0
+kubectl -n lab-controladores create deployment web --image=traefik/whoami:v1.12.0
 kubectl -n lab-controladores get deployments,rs,pods -o wide
 ```
 
