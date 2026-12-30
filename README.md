@@ -1,6 +1,10 @@
 # Kubernetes na prática
 
-Manifests e exercícios de operação, do primeiro Pod até o escalonamento horizontal com Helm. Cada exercício pode ser executado separadamente.
+**[Traefik, Gateway API e entrega gradual](projects/traefik/)** · [Autoscaling](projects/hpa/) · [Helm](projects/helm/hpa-deployment/)
+
+Aprenda como um pedido chega ao Pod e como mudar a versão que atende ao usuário. No laboratório de Traefik, use Kustomize para distribuir tráfego 90/10, testar a versão candidata por cabeçalho e reverter a rota. O servidor Whoami mostra qual Pod respondeu.
+
+Use os exemplos de diagnóstico em um cluster de estudos, sem credenciais reais nas requisições. Se estiver migrando os exercícios antigos, recrie o Pod avulso no namespace de laboratório. A porta interna agora é 8080 e o Service continua na porta 80.
 
 ## Primeiro laboratório · do Service ao Pod
 
@@ -45,6 +49,6 @@ Compare a saída com e sem `--set autoscaling.enabled=true`. Com o HPA ativo, o 
 
 ## Validação local
 
-Rode `python3 scripts/check.py` com Python 3, PyYAML e Helm. O verificador compara rótulos e seletores, verifica os alvos dos HPAs e testa o chart em dois modos. Ele não envia manifestos ao cluster.
+Rode `python3 scripts/check.py` com Python 3, PyYAML, kubectl e Helm. O verificador compara rótulos e seletores, verifica os alvos dos HPAs e testa o chart, as rotas e os dois canais do Traefik. Ele não envia manifestos ao cluster.
 
 [Documentação do Kubernetes](https://kubernetes.io/docs/home/) · [Outros laboratórios](https://github.com/id-kyo)
