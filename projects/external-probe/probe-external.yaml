@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: external-check
-  namespace: <namespace>
 spec:
   replicas: 1
   selector:
@@ -13,8 +12,12 @@ spec:
       labels:
         app: external-check
     spec:
+      automountServiceAccountToken: false
       containers:
-      - name: external-check
-        image: <your-docker-repo>/external-check:latest
-        # Execute o script a cada 30 segundos
-        command: ["sh", "-c", "while true; do /usr/local/bin/external-check.sh; sleep 30; done"]
+        - name: external-check
+          image: external-check:lab
+          imagePullPolicy: Never
+          env:
+            - name: SERVICE_URL
+              value: http://myapp/
+          command: ["sh", "-c", "while true; do external-check.sh; sleep 30; done"]
